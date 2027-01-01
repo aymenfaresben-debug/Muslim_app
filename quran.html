@@ -25,6 +25,9 @@ input{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:12
 .ayah:last-child{border-bottom:0}
 .ayah-num{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--mint);color:var(--green);font-size:12px;font-weight:800;margin:0 5px;vertical-align:middle}
 .ayah.saved{background:#fff8e6;border-radius:12px}
+.tafsir{background:#f7f9f5;border:1px solid var(--line);border-radius:14px;padding:13px;margin:8px 0;font-size:14.5px;line-height:1.9;color:#33443b;display:none}
+.tafsir.open{display:block}
+.tafsir .src{font-size:11px;color:var(--muted);margin-top:6px;display:block}
 .loading{text-align:center;color:var(--muted);padding:30px}
 </style>
 </head>
@@ -73,14 +76,27 @@ function openSurah(n){
   const s=j.data; currentSurah=n;
   $('surahTitle').textContent=`${s.name} (${s.number})`;
   data.lastSurah=n; localStorage.setItem('muslimData',JSON.stringify(data));
-  $('ayahs').innerHTML=s.ayahs.map(a=>`<div class="ayah" data-a="${a.numberInSurah}" ${data.lastAyah&&data.lastSurah===n&&data.lastAyah===a.numberInSurah?'class="ayah saved"':''}>${a.text} <span class="ayah-num">${a.numberInSurah}</span></div>`).join('');
-  document.querySelectorAll('.ayah').forEach(el=>el.onclick=()=>{
-   document.querySelectorAll('.ayah').forEach(x=>x.classList.remove('saved'));
-   el.classList.add('saved');
-   data.lastSurah=n;data.lastAyah=Number(el.dataset.a);localStorage.setItem('muslimData',JSON.stringify(data));
-  });
+  $('ayahs').innerHTML=s.ayahs.map(a=>`
+   <div class="ayah" data-a="${a.numberInSurah}">${a.text} <span class="ayah-num">${a.numberInSurah}</span>
+    <div class="tafsir" id="tafsir-${a.numberInSurah}"></div>
+   </div>`).join('');
+  document.querySelectorAll('.ayah').forEach(el=>el.onclick=()=>toggleTafsir(n, Number(el.dataset.a), el));
  }).catch(()=>{$('ayahs').innerHTML='<div class="loading">تعذّر التحميل.</div>';});
 }
-if(data.lastSurah){/* اختياري: فتح آخر سورة */}
+function toggleTafsir(surah, ayah, el){
+ const box=document.getElementById('tafsir-'+ayah);
+ if(box.classList.contains('open')){box.classList.remove('open');return;}
+ if(box.dataset.loaded){box.classList.add('open');return;}
+ box.classList.add('open');
+ box.innerHTML='<div class="muted">جاري تحميل التفسير...</div>';
+ fetch(`https://cdn.jsdelivr.net/gh/spa5k/tafsir_api@main/tafsir/ar-tafsir-ibn-kathir/${surah}/${ayah}.json`)
+  .then(r=>r.json())
+  .then(j=>{
+   const txt=(j.text||'').replace(/\n/g,'<br>');
+   box.innerHTML=`<div>${txt}</div><span class="src">المصدر: تفسير ابن كثير</span>`;
+   box.dataset.loaded='1';
+  })
+  .catch(()=>{box.innerHTML='<div class="muted">تعذّر تحميل التفسير.</div>';});
+}
 </script>
 </body></html>
