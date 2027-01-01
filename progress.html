@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5f1e8">
+<title>تقدّمي | مُسلم</title>
+<link rel="manifest" href="manifest.json">
+<style>
+:root{--bg:#f4f2e9;--paper:#fffefa;--ink:#202b25;--muted:#778078;--green:#174d3b;--green2:#23664c;--mint:#e6efe8;--line:#e4e7dc;--gold:#c5a15b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6}
+header{padding:19px;background:linear-gradient(125deg,#103c30,#1d5a43 72%,#28664c);color:#fff;position:sticky;top:0;z-index:5;box-shadow:0 5px 20px #102f241c;display:flex;align-items:center;gap:11px}
+.back{background:#ffffff1f;border:1px solid #ffffff33;color:#fff;border-radius:11px;padding:7px 13px;font-size:13px;text-decoration:none;font-weight:700}
+.brand{font-size:19px;font-weight:850}
+main{max-width:760px;margin:auto;padding:17px 14px 60px}
+h2{font-size:19px;margin:0 0 12px;font-weight:800;color:var(--green)}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:17px;margin:13px 0;box-shadow:0 7px 22px #243b2b09}
+.big{font-size:42px;font-weight:850;color:var(--green);text-align:center;margin:10px}
+.progress{height:12px;background:#e9ede5;border-radius:20px;overflow:hidden;margin-top:10px}
+.progress span{display:block;height:100%;background:linear-gradient(90deg,#b99a5a,#23664c);width:0;border-radius:20px;transition:width .3s}
+.muted{color:var(--muted);font-size:12.5px;line-height:1.8}
+label{display:flex;align-items:center;gap:10px;margin:12px 0;font-size:15px}
+input[type=checkbox]{accent-color:var(--green);width:20px;height:20px;flex:0 0 auto}
+.week{display:flex;align-items:flex-end;gap:6px;height:120px;margin-top:12px}
+.day{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;height:100%;justify-content:flex-end}
+.bar{width:100%;background:linear-gradient(180deg,#23664c,#174d3b);border-radius:8px 8px 0 0;min-height:4px}
+.day small{font-size:10.5px;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:10px}
+.stat{background:#f7f9f5;border-radius:13px;padding:11px;text-align:center}
+.stat b{display:block;font-size:20px;color:var(--green);font-weight:850}
+.stat small{font-size:11px;color:var(--muted)}
+</style>
+</head>
+<body>
+<header>
+ <a class="back" href="index.html">‹ رجوع</a>
+ <div class="brand">تقدّمي</div>
+</header>
+<main>
+ <div class="card">
+  <h2>إنجاز اليوم</h2>
+  <div class="big" id="percent">0%</div>
+  <div class="progress"><span id="bar"></span></div>
+ </div>
+ <div class="card">
+  <h2>ورد اليوم</h2>
+  <div id="checks"></div>
+ </div>
+ <div class="card">
+  <h2>سجل 7 أيام</h2>
+  <div class="week" id="week"></div>
+ </div>
+ <div class="card">
+  <h2>إحصائيات</h2>
+  <div class="stats">
+   <div class="stat"><b id="stDays">0</b><small>أيام مسجلة</small></div>
+   <div class="stat"><b id="stBest">0%</b><small>أفضل يوم</small></div>
+   <div class="stat"><b id="stTotal">0</b><small>مجموع العلامات</small></div>
+  </div>
+ </div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const read=()=>{try{return JSON.parse(localStorage.getItem('muslimData')||'{}')}catch(e){return {}}};
+let data=read();
+const items=['قراءة القرآن','أذكار الصباح','أذكار المساء','الصلاة على النبي ﷺ','الاستغفار'];
+const today=new Date().toISOString().slice(0,10);
+data.history=data.history||{};
+data.checks=data.checks||{};
+if(!data.checksDate||data.checksDate!==today){
+ if(data.checksDate){data.history[data.checksDate]={...data.checks};}
+ data.checks={};data.checksDate=today;
+}
+function save(){localStorage.setItem('muslimData',JSON.stringify(data));}
+function renderChecks(){
+ $('checks').innerHTML=items.map((t,i)=>`<label><input type="checkbox" data-i="${i}" ${data.checks[i]?'checked':''}>${t}</label>`).join('');
+ document.querySelectorAll('#checks input').forEach(c=>c.onchange=()=>{
+  data.checks[c.dataset.i]=c.checked;
+  save();renderAll();
+ });
+}
+function pct(ch){const v=Object.values(ch||{}).filter(Boolean).length;return Math.round(v/items.length*100);}
+function renderAll(){
+ const p=pct(data.checks);
+ $('percent').textContent=p+'%';
+ $('bar').style.width=p+'%';
+ data.history[today]={...data.checks};
+ save();
+ const week=[];const now=new Date();
+ for(let i=6;i>=0;i--){const d=new Date(now);d.setDate(d.getDate()-i);const k=d.toISOString().slice(0,10);week.push({k,p:pct(data.history[k]),label:['أحد','اثنين','ثلاثاء','أربعاء','خميس','جمعة','سبت'][d.getDay()]});}
+ $('week').innerHTML=week.map(w=>`<div class="day"><div class="bar" style="height:${Math.max(4,w.p)}%"></div><small>${w.label}</small></div>`).join('');
+ const keys=Object.keys(data.history);
+ const days=keys.length;
+ const best=Math.max(0,...keys.map(k=>pct(data.history[k])));
+ const total=keys.reduce((s,k)=>s+Object.values(data.history[k]).filter(Boolean).length,0);
+ $('stDays').textContent=days;
+ $('stBest').textContent=best+'%';
+ $('stTotal').textContent=total;
+}
+renderChecks();renderAll();
+</script>
+</body>
+</html>
