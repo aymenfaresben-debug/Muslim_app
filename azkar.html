@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5f1e8">
+<title>الأذكار | مُسلم</title>
+<link rel="manifest" href="manifest.json">
+<style>
+:root{--bg:#f4f2e9;--paper:#fffefa;--ink:#202b25;--muted:#778078;--green:#174d3b;--green2:#23664c;--mint:#e6efe8;--line:#e4e7dc;--gold:#c5a15b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6}
+header{padding:19px;background:linear-gradient(125deg,#103c30,#1d5a43 72%,#28664c);color:#fff;position:sticky;top:0;z-index:5;box-shadow:0 5px 20px #102f241c;display:flex;align-items:center;gap:11px}
+.back{background:#ffffff1f;border:1px solid #ffffff33;color:#fff;border-radius:11px;padding:7px 13px;font-size:13px;text-decoration:none;font-weight:700}
+.brand{font-size:19px;font-weight:850}
+main{max-width:760px;margin:auto;padding:17px 14px 60px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.tab{border:1px solid var(--line);background:var(--paper);color:var(--green);border-radius:12px;padding:9px 13px;font-size:13.5px;font-weight:750;cursor:pointer}
+.tab.active{background:linear-gradient(135deg,var(--green),var(--green2));color:#fff;border-color:transparent}
+.group{display:none}.group.active{display:block}
+.zekr-card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:16px;margin:11px 0;box-shadow:0 6px 18px #243b2b08}
+.zekr{font-size:17px;line-height:2;margin:0 0 9px}
+.num{font-size:12px;color:#6b5a1f;background:#fff8e6;border:1px solid #ecdca8;border-radius:9px;padding:3px 11px;display:inline-block;font-weight:700}
+.muted{color:var(--muted);font-size:13px;line-height:1.9}
+</style>
+</head>
+<body>
+<header>
+ <a class="back" href="index.html">‹ رجوع</a>
+ <div class="brand">الأذكار</div>
+</header>
+<main>
+ <div class="tabs">
+  <button class="tab active" data-g="wake">الاستيقاظ</button>
+  <button class="tab" data-g="morning">الصباح</button>
+  <button class="tab" data-g="evening">المساء</button>
+  <button class="tab" data-g="prayer">بعد الصلاة</button>
+  <button class="tab" data-g="sleep">النوم</button>
+ </div>
+
+ <div class="group active" id="wake">
+  <div class="zekr-card"><p class="zekr">الحمد لله الذي أحيانا بعدما أماتنا وإليه النشور.</p><span class="num">مرة واحدة</span></div>
+  <div class="zekr-card"><p class="zekr">لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير، سبحان الله، والحمد لله، ولا إله إلا الله، والله أكبر، ولا حول ولا قوة إلا بالله العلي العظيم، رب اغفر لي.</p><span class="num">مرة واحدة</span></div>
+ </div>
+
+ <div class="group" id="morning">
+  <div class="zekr-card"><p class="zekr">اللهم أنت ربي لا إله إلا أنت، خلقتني وأنا عبدك، وأنا على عهدك ووعدك ما استطعت، أعوذ بك من شر ما صنعت، أبوء لك بنعمتك عليّ، وأبوء بذنبي، فاغفر لي، فإنه لا يغفر الذنوب إلا أنت.</p><span class="num">مرة واحدة</span></div>
+  <div class="zekr-card"><p class="zekr">أصبحنا وأصبح الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير، رب أسألك خير ما في هذا اليوم وخير ما بعده، وأعوذ بك من شر ما في هذا اليوم وشر ما بعده، رب أعوذ بك من الكسل وسوء الكبر، رب أعوذ بك من عذاب في النار وعذاب في القبر.</p><span class="num">مرة واحدة</span></div>
+  <div class="zekr-card"><p class="zekr">اللهم بك أصبحنا، وبك أمسينا، وبك نحيا، وبك نموت، وإليك النشور.</p><span class="num">مرة واحدة</span></div>
+  <div class="zekr-card"><p class="zekr">اللهم إني أصبحت أشهدك، وأشهد حملة عرشك، وملائكتك وجميع خلقك، أنك أنت الله لا إله إلا أنت وحدك لا شريك لك، وأن محمداً عبدك ورسولك.</p><span class="num">أربع مرات</span></div>
+  <div class="zekr-card"><p class="zekr">رضيت بالله رباً، وبالإسلام ديناً، وبمحمد ﷺ نبياً.</p><span class="num">ثلاث مرات</span></div>
+  <div class="zekr-card"><p class="zekr">اللهم ما أصبح بي من نعمة أو بأحد من خلقك فمنك وحدك لا شريك لك، فلك الحمد ولك الشكر.</p><span class="num">مرة واحدة</span></div>
+  <div class="zekr-card"><p class="zekr">حسبي الله لا إله إلا هو عليه توكلت وهو رب العرش العظيم.</p><span class="num">سبع مرات</span></div>
+  <div class="zekr-card"><p class="zekr">بسم الله الذي لا يضر مع اسمه شيء في الأرض ولا في السماء وهو السميع العليم.</p><span class="num">ثلاث مرات</span></div>
+  <div class="zekr-card"><p class="zekr">أعوذ بكلمات الله التامات من شر ما خلق.</p><span class="num">ثلاث مرات</span></div>
+  <div class="zekr-card"><p class="zekr">سورة الإخلاص: قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ.</p><span class="num">ثلاث مرات</span></div>
+  <div class="zekr-card"><p class="zekr">سورة الفلق: قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ۝ مِنْ شَرِّ مَا خَلَقَ ۝ وَمِنْ شَرِّ غَاسِقٍ إِذَا وَقَبَ ۝ وَمِنْ شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ ۝ وَمِنْ شَرِّ حَاسِدٍ إِذَا حَسَدَ.</p><span class="num">ثلاث مرات</span></div>
+  <div class="zekr-card"><p class="zekr">سورة الناس: قُلْ أَعُوذُ بِرَبِّ النَّاسِ ۝ مَلِكِ النَّاسِ ۝ إِلَٰهِ النَّاسِ ۝ مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ۝ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ۝ مِنَ الْجِنَّةِ وَالنَّاسِ.</p><span class="num">ثلاث مرات</span></div>
+ </div>
+
+ <div class="group" id="evening">
+  <div class="zekr-card"><p class="zekr">أمسينا وأمسى الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير، رب أسألك خير ما في هذه الليلة وخير ما بعدها، وأعوذ بك من شر ما في هذه الليلة وشر ما بعدها، رب أعوذ بك من الكسل وسوء الكبر، رب أعوذ بك من عذاب في النار وعذاب في القبر.</p><span class="num">مرة واحدة</span></div>
+  <div class="zekr-card"><p class="zekr">اللهم بك أمسينا، وبك أصبحنا، وبك نحيا، وبك نموت، وإليك المصير.</p><span class="num">مرة واحدة</span></div>
+  <div class="zekr-card"><p class="muted">تُكرر أذكار الصباح الثابتة مع تغيير ألفاظ الصباح إلى المساء حيث يلزم.</p></div>
+ </div>
+
+ <div class="group" id="prayer">
+  <div class="zekr-card"><p class="zekr">أستغفر الله، أستغفر الله، أستغفر الله.</p><span class="num">ثلاث مرات</span></div>
+  <div class="zekr-card"><p class="zekr">اللهم أنت السلام ومنك السلام، تباركت يا ذا الجلال والإكرام.</p><span class="num">مرة واحدة</span></div>
+  <div class="zekr-card"><p class="zekr">سبحان الله.</p><span class="num">33 مرة</span></div>
+  <div class="zekr-card"><p class="zekr">الحمد لله.</p><span class="num">33 مرة</span></div>
+  <div class="zekr-card"><p class="zekr">الله أكبر.</p><span class="num">33 مرة</span></div>
+  <div class="zekr-card"><p class="zekr">لا إله إلا الله وحده لا شريك له، له الملك وله الحمد، وهو على كل شيء قدير.</p><span class="num">مرة واحدة</span></div>
+  <div class="zekr-card"><p class="zekr">آية الكرسي: اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ.</p><span class="num">مرة واحدة</span></div>
+ </div>
+
+ <div class="group" id="sleep">
+  <div class="zekr-card"><p class="zekr">باسمك اللهم أموت وأحيا.</p><span class="num">مرة واحدة</span></div>
+  <div class="zekr-card"><p class="zekr">اللهم قني عذابك يوم تبعث عبادك.</p><span class="num">مرة واحدة</span></div>
+  <div class="zekr-card"><p class="zekr">باسمك ربي وضعت جنبي، وبك أرفعه، فإن أمسكت نفسي فارحمها، وإن أرسلتها فاحفظها بما تحفظ به عبادك الصالحين.</p><span class="num">مرة واحدة</span></div>
+  <div class="zekr-card"><p class="zekr">اللهم أسلمت نفسي إليك، وفوضت أمري إليك، ووجهت وجهي إليك، وألجأت ظهري إليك، رغبة ورهبة إليك، لا ملجأ ولا منجا منك إلا إليك، آمنت بكتابك الذي أنزلت، وبنبيك الذي أرسلت.</p><span class="num">مرة واحدة</span></div>
+  <div class="zekr-card"><p class="zekr">سبحان الله 33 مرة، والحمد لله 33 مرة، والله أكبر 34 مرة.</p><span class="num">—</span></div>
+  <div class="zekr-card"><p class="zekr">قراءة سور الإخلاص والفلق والناس، والنفث في الكفين ومسح ما استطاع من الجسد.</p><span class="num">ثلاث مرات</span></div>
+ </div>
+</main>
+<script>
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{
+ document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+ document.querySelectorAll('.group').forEach(x=>x.classList.remove('active'));
+ t.classList.add('active');
+ document.getElementById(t.dataset.g).classList.add('active');
+});
+</script>
+</body>
+</html>
