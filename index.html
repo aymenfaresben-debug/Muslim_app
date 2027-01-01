@@ -11,17 +11,13 @@
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:var(--font-size,16px);line-height:1.55}
 header{padding:19px 19px 17px;background:linear-gradient(125deg,#103c30,#1d5a43 72%,#28664c);color:#fff;position:sticky;top:0;z-index:5;box-shadow:0 5px 20px #102f241c}
 .brand{font-size:24px;font-weight:850;letter-spacing:.1px;color:#fff;display:flex;align-items:center;gap:9px}.brand:before{content:"✦";display:grid;place-items:center;width:34px;height:34px;border:1px solid #d7c18a88;border-radius:12px;color:#e4ce98;font-size:18px}
-.sub{color:#d7e4d9;font-size:12px;margin:4px 0 0 43px}main{max-width:760px;margin:auto;padding:17px 14px 105px}.screen{display:none}.screen.active{display:block;animation:appear .22s ease}@keyframes appear{from{opacity:.5;transform:translateY(4px)}to{opacity:1;transform:none}}
+.sub{color:#d7e4d9;font-size:12px;margin:4px 0 0 43px}main{max-width:760px;margin:auto;padding:17px 14px 40px}
+.screen{display:none}.screen.active{display:block;animation:appear .22s ease}@keyframes appear{from{opacity:.5;transform:translateY(4px)}to{opacity:1;transform:none}}
 h2{font-size:19px;margin:7px 0 13px;font-weight:800;letter-spacing:-.2px}h3{font-size:15px;margin:0 0 8px;font-weight:800;color:var(--green)}
 .card{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:17px;margin:13px 0;box-shadow:0 7px 22px #243b2b09}.muted{color:var(--muted);font-size:12.5px;line-height:1.8}.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
 #home>.card:first-child{background:linear-gradient(135deg,#174b39,#28664c);border:0;color:white;padding:22px 19px;min-height:132px;position:relative;overflow:hidden;box-shadow:0 12px 28px #174b3926}#home>.card:first-child:after{content:"";position:absolute;width:145px;height:145px;border:1px solid #ffffff20;border-radius:50%;left:-42px;top:-58px;box-shadow:0 0 0 18px #ffffff08,0 0 0 37px #ffffff06}#home>.card:first-child h2{font-size:23px;margin:0 0 5px;color:#fff}#home>.card:first-child .muted{color:#d9e8dc}#home>.card:first-child .ico{font-size:34px;z-index:1;color:#e7d5a7}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.tile{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:15px 13px;text-align:right;color:var(--ink);font:inherit;min-height:119px;box-shadow:0 5px 16px #253b2b08;transition:transform .16s,border-color .16s,box-shadow .16s}.tile:active{transform:scale(.98)}.tile .ico{display:grid;place-items:center;width:41px;height:41px;border-radius:14px;background:var(--mint);font-size:22px;margin-bottom:9px}.tile b{display:block;margin-top:2px;font-size:14px;color:var(--green)}.tile .muted{display:block;font-size:11.5px;margin-top:2px}
-button,select{font:inherit}button{cursor:pointer}.primary{border:0;border-radius:13px;background:linear-gradient(135deg,var(--green),var(--green2));color:white;padding:11px 17px;font-weight:700;box-shadow:0 5px 12px #174b3925}.secondary{border:1px solid var(--line);border-radius:12px;background:#f8f8f2;padding:9px 13px;color:var(--green);font-weight:650}
-nav{position:fixed;bottom:0;left:0;right:0;background:#fffefaed;backdrop-filter:blur(14px);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 3px calc(8px + env(safe-area-inset-bottom));z-index:6;box-shadow:0 -6px 20px #2036290a}nav button{border:0;background:transparent;color:#899188;font-size:10.5px;padding:5px 7px;min-width:58px;border-radius:12px}nav button strong{display:block;font-size:20px;font-weight:500;line-height:1.25;margin-bottom:2px}nav button.sel{color:var(--green);font-weight:800;background:var(--mint)}
-.progress{height:10px;background:#e9ede5;border-radius:20px;overflow:hidden;margin-top:10px}.progress span{display:block;height:100%;background:linear-gradient(90deg,#b99a5a,#23664c);width:0;border-radius:20px;transition:width .25s}input[type=checkbox]{accent-color:var(--green);width:18px;height:18px;flex:0 0 auto}label{display:flex;align-items:center;gap:9px;margin:12px 0}.big{font-size:38px;font-weight:850;color:var(--green);text-align:center;margin:14px}input,select{padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);max-width:100%;outline:none}input:focus,select:focus{border-color:#7da58a;box-shadow:0 0 0 3px #23664c14}[dir=ltr] .tile{text-align:left}
-.prayer-row{display:flex;align-items:center;justify-content:space-between;padding:11px 13px;border-radius:13px;background:#f7f9f5;margin:7px 0;font-size:15px}.prayer-row.next{background:linear-gradient(135deg,#e6efe8,#dcebe0);border:1px solid #b9d4c1;font-weight:800;color:var(--green)}.prayer-row .name{display:flex;align-items:center;gap:8px}.prayer-row .time{font-variant-numeric:tabular-nums;font-weight:750}
-.remain{background:linear-gradient(135deg,#174b39,#28664c);color:#fff;border-radius:18px;padding:18px;text-align:center;margin:11px 0}.remain .label{font-size:12px;color:#cfe3d5}.remain .val{font-size:30px;font-weight:850;letter-spacing:1px;margin-top:3px;font-variant-numeric:tabular-nums}
-@media(min-width:600px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}main{padding-top:24px}}@media(prefers-reduced-motion:reduce){.screen.active{animation:none}.progress span{transition:none}}
+label{display:flex;align-items:center;gap:9px;margin:12px 0}.muted input{accent-color:var(--green);width:18px;height:18px;flex:0 0 auto}
 </style>
 </head>
 <body>
@@ -31,98 +27,27 @@ nav{position:fixed;bottom:0;left:0;right:0;background:#fffefaed;backdrop-filter:
  <div class="card"><div class="row"><div><h2 id="welcome">السلام عليكم</h2><div class="muted" id="today">ابدأ يومك بذكر الله</div></div><span class="ico">🌙</span></div></div>
  <h2>أقسام التطبيق</h2>
  <div class="grid">
-  <button class="tile" data-go="quran"><span class="ico">📖</span><b>القرآن الكريم</b><span class="muted">وردك وآخر موضع</span></button>
-  <button class="tile" data-go="prayer"><span class="ico">🕌</span><b>الصلاة</b><span class="muted">المواقيت والمتابعة</span></button>
-  <button class="tile" data-go="azkar"><span class="ico">📿</span><b>الأذكار</b><span class="muted">الصباح والمساء</span></button>
-  <button class="tile" data-go="progress"><span class="ico">⭐</span><b>تقدّمي</b><span class="muted">متابعة إنجازاتك</span></button>
-  <button class="tile" data-go="tasbih"><span class="ico">🤲</span><b>المسبحة</b><span class="muted">عداد التسبيح</span></button>
-  <button class="tile" data-go="more"><span class="ico">☰</span><b>المزيد</b><span class="muted">بقية الأقسام والإعدادات</span></button>
+  <a class="tile" href="quran.html"><span class="ico">📖</span><b>القرآن الكريم</b><span class="muted">وردك وآخر موضع</span></a>
+  <a class="tile" href="prayer.html"><span class="ico">🕌</span><b>الصلاة</b><span class="muted">المواقيت والمتابعة</span></a>
+  <a class="tile" href="azkar.html"><span class="ico">📿</span><b>الأذكار</b><span class="muted">الصباح والمساء</span></a>
+  <a class="tile" href="progress.html"><span class="ico">⭐</span><b>تقدّمي</b><span class="muted">متابعة إنجازاتك</span></a>
+  <a class="tile" href="tasbih.html"><span class="ico">🤲</span><b>المسبحة</b><span class="muted">عداد التسبيح</span></a>
+  <a class="tile" href="more.html"><span class="ico">☰</span><b>المزيد</b><span class="muted">بقية الأقسام والإعدادات</span></a>
  </div>
  <div class="card"><h3>ورد اليوم</h3><div class="muted">ضع علامة عند إتمام ما أنجزته اليوم.</div><div id="dailyChecks"></div></div>
 </section>
-<section id="quran" class="screen">
- <h2>القرآن الكريم</h2><div class="card"><h3>مصحف القرآن</h3><p class="muted">سيُضاف نص المصحف بالرسم العثماني من مصدر موثوق ومراجع، دون توليده بالذكاء الاصطناعي. هذه النسخة التجريبية لا تعرض نصاً قرآنياً غير موثّق.</p><label>آخر موضع وصلت إليه <input id="lastRead" placeholder="السورة / الصفحة / الآية"></label><button class="primary" id="saveRead">حفظ الموضع</button></div>
-</section>
-<section id="prayer" class="screen">
- <h2>مواقيت الصلاة</h2>
- <div class="card">
-  <h3>📍 موقعك</h3>
-  <div class="muted" id="locStatus">اضغط على الزر باش نحدّدو موقعك.</div>
-  <div class="row" style="margin-top:11px;justify-content:flex-start;gap:9px;flex-wrap:wrap">
-   <button class="primary" id="getLoc">تحديد موقعي تلقائياً</button>
-   <button class="secondary" id="pickCity">اختيار مدينة</button>
-  </div>
-  <div id="cityBox" style="display:none;margin-top:11px">
-   <input id="citySearch" placeholder="ابحث عن ولايتك..." style="width:100%;margin-bottom:8px">
-   <select id="citySel" size="6" style="width:100%;height:auto"></select>
-   <button class="primary" id="saveCity" style="margin-top:8px">حفظ المدينة</button>
-  </div>
- </div>
- <div class="card">
-  <h3>🕰️ مواقيت اليوم</h3>
-  <div id="prayerTimes"><div class="muted">لم تُحدّد المدينة بعد.</div></div>
-  <div class="remain" id="remainBox" style="display:none">
-   <div class="label" id="remainLabel">الصلاة القادمة</div>
-   <div class="val" id="remainVal">--:--</div>
-  </div>
-  <div class="muted" id="dateInfo" style="text-align:center"></div>
- </div>
- <div class="card"><h3>متابعة الصلوات</h3><div id="prayerChecks"></div></div>
- <div class="card"><h3>قضاء الصلوات</h3><label>عدد الصلوات التي تريد تسجيلها <input type="number" min="0" id="qada" value="0"></label><button class="primary" id="saveQada">حفظ</button></div>
-</section>
-<section id="azkar" class="screen"><h2>الأذكار</h2><div class="card"><h3>قائمة الأذكار</h3><p class="muted">ستُضاف أذكار الصباح والمساء وبعد الصلاة والنوم والاستيقاظ بنصوص موثقة ومراجعة.</p><div id="azkarChecks"></div></div></section>
-<section id="progress" class="screen"><h2>تقدّمي</h2><div class="card"><h3>إنجاز اليوم</h3><div class="big" id="percent">0%</div><div class="progress"><span id="bar"></span></div><p class="muted">التقدم يُحفظ محلياً على هذا الجهاز في هذه النسخة.</p></div><div class="card"><h3>سجلّك</h3><div id="progressText" class="muted">لم تسجل إنجازات بعد.</div></div></section>
-<section id="tasbih" class="screen"><h2>المسبحة الإلكترونية</h2><div class="card"><div class="muted" style="text-align:center">عدد التسبيحات</div><div class="big" id="count">0</div><div class="row" style="justify-content:center"><button class="primary" id="plus">تسبيحة +1</button><button class="secondary" id="reset">إعادة</button></div></div></section>
-<section id="more" class="screen"><h2>المزيد</h2><div class="card"><h3>أقسام قيد الإعداد</h3><p class="muted">التفسير • الحديث الصحيح • الأدعية • أسماء الله الحسنى • السيرة النبوية • الصحابة • قصص الأنبياء • فقه المسلم • المكتبة • الصوتيات • المناسبات • العمل الخيري • المسابقات • قسم الأطفال.</p></div>
- <div class="card"><h3>الإعدادات</h3><label>اللغة <select id="lang"><option value="ar">العربية</option><option value="fr">Français</option><option value="en">English</option></select></label><label>حجم الخط <select id="font"><option value="16">متوسط</option><option value="14">صغير</option><option value="18">كبير</option><option value="21">كبير جداً</option></select></label><p class="muted">الدخول دون حساب. حفظ التقدم محلياً. المزامنة الاختيارية تحتاج خدمة حساب آمنة في إصدار لاحق.</p></div>
-</section>
 </main>
-<nav>
-<button class="sel" data-tab="home"><strong>⌂</strong>الرئيسية</button>
-<button data-tab="quran"><strong>▤</strong>القرآن</button>
-<button data-tab="prayer"><strong>◷</strong>الصلاة</button>
-<button data-tab="azkar"><strong>◉</strong>الأذكار</button>
-<button data-tab="more"><strong>☰</strong>المزيد</button>
-</nav>
 <script>
 const $=id=>document.getElementById(id);
 const read=()=>{try{return JSON.parse(localStorage.getItem('muslimData')||'{}')}catch(e){return {}}};
-let data=read(); data.checks=data.checks||{}; data.tasbih=data.tasbih||0; data.prayers=data.prayers||{}; data.azkar=data.azkar||{};
-function save(){localStorage.setItem('muslimData',JSON.stringify(data));updateProgress()}
-function go(id){document.querySelectorAll('.screen').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('sel',x.dataset.tab===id));}
-document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>go(b.dataset.tab));
-document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
+let data=read(); data.checks=data.checks||{};
 const daily=['قراءة القرآن','أذكار الصباح','أذكار المساء','الصلاة على النبي ﷺ','الاستغفار'];
-function checks(target,items,store){$(target).innerHTML=items.map((t,i)=>`<label><input type="checkbox" data-store="${store}" data-i="${i}" ${data[store][i]?'checked':''}>${t}</label>`).join('');}
-function draw(){checks('dailyChecks',daily,'checks');checks('prayerChecks',['الفجر','الظهر','العصر','المغرب','العشاء'],'prayers');checks('azkarChecks',['أذكار الصباح','أذكار المساء','أذكار بعد الصلاة','أذكار النوم'],'azkar');
- document.querySelectorAll('input[data-store]').forEach(c=>c.onchange=()=>{data[c.dataset.store][c.dataset.i]=c.checked;save()});
- $('count').textContent=data.tasbih;$('lastRead').value=data.lastRead||'';$('qada').value=data.qada||0;
- $('lang').value=data.lang||'ar';$('font').value=data.font||'16';document.documentElement.style.setProperty('--font-size',(data.font||16)+'px');document.documentElement.lang=data.lang||'ar';document.documentElement.dir=(data.lang||'ar')==='ar'?'rtl':'ltr';}
-function updateProgress(){let vals=[...Object.values(data.checks),...Object.values(data.prayers),...Object.values(data.azkar)];let n=vals.filter(Boolean).length,total=vals.length||1,p=Math.round(n/total*100);$('percent').textContent=p+'%';$('bar').style.width=p+'%';$('progressText').textContent=`أنجزت ${n} من ${total} علامة متابعة.`}
-$('plus').onclick=()=>{data.tasbih++;$('count').textContent=data.tasbih;save()};
-$('reset').onclick=()=>{data.tasbih=0;$('count').textContent=0;save()};
-$('saveRead').onclick=()=>{data.lastRead=$('lastRead').value;save();alert('تم حفظ موضع القراءة على هذا الجهاز.')};
-$('saveQada').onclick=()=>{data.qada=Number($('qada').value)||0;save();alert('تم حفظ العدد.')};
-$('lang').onchange=()=>{data.lang=$('lang').value;save();draw()};
-$('font').onchange=()=>{data.font=$('font').value;save();draw()};
+const today=new Date().toISOString().slice(0,10);
+if(!data.checksDate||data.checksDate!==today){data.checks={};data.checksDate=today;}
+function save(){localStorage.setItem('muslimData',JSON.stringify(data));}
+$('dailyChecks').innerHTML=daily.map((t,i)=>`<label><input type="checkbox" data-i="${i}" ${data.checks[i]?'checked':''}>${t}</label>`).join('');
+document.querySelectorAll('#dailyChecks input').forEach(c=>c.onchange=()=>{data.checks[c.dataset.i]=c.checked;save();});
 $('today').textContent=new Intl.DateTimeFormat(data.lang||'ar',{dateStyle:'full'}).format(new Date());
-const cities=[{n:'أدرار',lat:27.8743,lng:-0.2939},{n:'الشلف',lat:36.1647,lng:1.3317},{n:'الأغواط',lat:33.8000,lng:2.8650},{n:'أم البواقي',lat:35.8754,lng:7.1135},{n:'باتنة',lat:35.5550,lng:6.1741},{n:'بجاية',lat:36.7509,lng:5.0567},{n:'بسكرة',lat:34.8500,lng:5.7333},{n:'بشار',lat:31.6167,lng:-2.2167},{n:'البليدة',lat:36.4700,lng:2.8300},{n:'البويرة',lat:36.3740,lng:3.9020},{n:'تمنراست',lat:22.7850,lng:5.5228},{n:'تبسة',lat:35.4042,lng:8.1244},{n:'تلمسان',lat:34.8783,lng:-1.3150},{n:'تيارت',lat:35.3711,lng:1.3170},{n:'تيزي وزو',lat:36.7169,lng:4.0497},{n:'الجزائر العاصمة',lat:36.7538,lng:3.0588},{n:'الجلفة',lat:34.6700,lng:3.2630},{n:'جيجل',lat:36.8200,lng:5.7667},{n:'سطيف',lat:36.1900,lng:5.4130},{n:'سعيدة',lat:34.8300,lng:0.1500},{n:'سكيكدة',lat:36.8800,lng:6.9000},{n:'سيدي بلعباس',lat:35.1900,lng:-0.6400},{n:'عنابة',lat:36.9000,lng:7.7667},{n:'قالمة',lat:36.4600,lng:7.4300},{n:'قسنطينة',lat:36.3650,lng:6.6147},{n:'المدية',lat:36.2640,lng:2.7530},{n:'مستغانم',lat:35.9300,lng:0.0900},{n:'المسيلة',lat:35.7000,lng:4.5400},{n:'معسكر',lat:35.4000,lng:0.1400},{n:'ورقلة',lat:31.9500,lng:5.3333},{n:'وهران',lat:35.6971,lng:-0.6308},{n:'البيض',lat:33.6800,lng:1.0200},{n:'إليزي',lat:26.5000,lng:8.4700},{n:'برج بوعريريج',lat:36.0700,lng:4.7600},{n:'بومرداس',lat:36.7500,lng:3.4700},{n:'الطارف',lat:36.7700,lng:8.3100},{n:'تندوف',lat:27.6700,lng:-8.1400},{n:'تيسمسيلت',lat:35.6070,lng:1.8100},{n:'الوادي',lat:33.3700,lng:6.8600},{n:'خنشلة',lat:35.4300,lng:7.1400},{n:'سوق أهراس',lat:36.2800,lng:7.9500},{n:'تيبازة',lat:36.5900,lng:2.4400},{n:'ميلة',lat:36.4500,lng:6.2600},{n:'عين الدفلى',lat:36.2600,lng:1.9700},{n:'النعامة',lat:33.2700,lng:-0.3100},{n:'عين تموشنت',lat:35.2900,lng:-1.1400},{n:'غرداية',lat:32.4900,lng:3.6700},{n:'غليزان',lat:35.7400,lng:0.5600},{n:'تيميمون',lat:29.2600,lng:0.2400},{n:'برج باجي مختار',lat:21.3300,lng:0.9500},{n:'أولاد جلال',lat:34.4200,lng:5.0600},{n:'بني عباس',lat:30.1300,lng:-2.1700},{n:'عين صالح',lat:27.1900,lng:2.4800},{n:'عين قزام',lat:19.5600,lng:5.7700},{n:'تقرت',lat:33.1000,lng:6.0600},{n:'جانت',lat:24.5500,lng:9.4800},{n:'المغير',lat:33.9500,lng:5.9200},{n:'المنيعة',lat:30.5800,lng:2.8800}];
-const PRAYER_NAMES={Fajr:'الفجر',Dhuhr:'الظهر',Asr:'العصر',Maghrib:'المغرب',Isha:'العشاء'};
-function fmtTime(t){if(!t)return '--:--';return t.split(' ')[0];}
-function calcTimings(lat,lng){return fetch(`https://api.aladhan.com/v1/timings/${Math.floor(Date.now()/1000)}?latitude=${lat}&longitude=${lng}&method=19`).then(r=>r.json()).then(j=>{if(j.code!==200)throw new Error('bad');return j.data.timings;});}
-function renderTimings(t){const order=['Fajr','Dhuhr','Asr','Maghrib','Isha'];const now=new Date();let nextIdx=-1;order.forEach((k,i)=>{const [h,m]=fmtTime(t[k]).split(':').map(Number);const d=new Date(now);d.setHours(h,m,0,0);if(d>now&&nextIdx<0)nextIdx=i;});if(nextIdx<0)nextIdx=0;$('prayerTimes').innerHTML=order.map((k,i)=>`<div class="prayer-row ${i===nextIdx?'next':''}"><span class="name">${PRAYER_NAMES[k]}</span><span class="time">${fmtTime(t[k])}</span></div>`).join('');const k=order[nextIdx];const [h,m]=fmtTime(t[k]).split(':').map(Number);const d=new Date(now);d.setHours(h,m,0,0);if(d<=now)d.setDate(d.getDate()+1);const diff=Math.max(0,d-now);const hh=String(Math.floor(diff/3600000)).padStart(2,'0');const mm=String(Math.floor(diff%3600000/60000)).padStart(2,'0');const ss=String(Math.floor(diff%60000/1000)).padStart(2,'0');$('remainLabel').textContent=`الصلاة القادمة: ${PRAYER_NAMES[k]}`;$('remainVal').textContent=`${hh}:${mm}:${ss}`;$('remainBox').style.display='block';data.lastTimings=t;data.lastTimingsDate=new Date().toDateString();localStorage.setItem('muslimData',JSON.stringify(data));}
-let remainTimer=null;
-function startRemain(){if(remainTimer)clearInterval(remainTimer);remainTimer=setInterval(()=>{if(data.lastTimings)renderTimings(data.lastTimings);},1000);}
-function updateCityStatus(name){$('locStatus').textContent=name?`الموقع: ${name}`:'اضغط على الزر باش نحدّدو موقعك.';}
-function loadFor(lat,lng,name){$('locStatus').textContent='جاري حساب المواقيت...';calcTimings(lat,lng).then(t=>{data.loc={lat,lng,name};localStorage.setItem('muslimData',JSON.stringify(data));updateCityStatus(name);$('dateInfo').textContent=new Intl.DateTimeFormat('ar',{dateStyle:'full'}).format(new Date());renderTimings(t);startRemain();}).catch(()=>{$('locStatus').textContent='تعذّر جلب المواقيت. تحقق من الإنترنت.';});}
-$('getLoc').onclick=()=>{if(!navigator.geolocation){$('locStatus').textContent='المتصفح لا يدعم تحديد الموقع.';return;}$('locStatus').textContent='جاري تحديد موقعك...';navigator.geolocation.getCurrentPosition(p=>{loadFor(p.coords.latitude,p.coords.longitude,'موقعي الحالي');},()=>{$('locStatus').textContent='ما قدرناش نحددو موقعك. اختر مدينة يدوياً.';});};
-function fillCities(filter){const list=cities.filter(c=>!filter||c.n.includes(filter));$('citySel').innerHTML=list.map(c=>`<option value="${c.lat},${c.lng},${c.n}">${c.n}</option>`).join('')||'<option disabled>لا توجد نتائج</option>';}
-fillCities('');
-$('citySearch').oninput=e=>fillCities(e.target.value.trim());
-$('pickCity').onclick=()=>{$('cityBox').style.display=$('cityBox').style.display==='none'?'block':'none';};
-$('saveCity').onclick=()=>{const v=$('citySel').value.split(',');const lat=Number(v[0]),lng=Number(v[1]),name=v[2];$('cityBox').style.display='none';loadFor(lat,lng,name);};
-if(data.loc&&data.loc.lat){updateCityStatus(data.loc.name);if(data.lastTimings&&data.lastTimingsDate===new Date().toDateString()){renderTimings(data.lastTimings);startRemain();}else{loadFor(data.loc.lat,data.loc.lng,data.loc.name);}}
-draw();updateProgress();
 if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 </body></html>
