@@ -4,92 +4,51 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f5f1e8">
-<title>القبلة | مُسلم</title>
+<title>مُسلم | MUSLIM</title>
 <link rel="manifest" href="manifest.json">
 <style>
-:root{--bg:#f4f2e9;--paper:#fffefa;--ink:#202b25;--muted:#778078;--green:#174d3b;--green2:#23664c;--mint:#e6efe8;--line:#e4e7dc;--gold:#c5a15b}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6}
-header{padding:19px;background:linear-gradient(125deg,#103c30,#1d5a43 72%,#28664c);color:#fff;position:sticky;top:0;z-index:5;box-shadow:0 5px 20px #102f241c;display:flex;align-items:center;gap:11px}
-.back{background:#ffffff1f;border:1px solid #ffffff33;color:#fff;border-radius:11px;padding:7px 13px;font-size:13px;text-decoration:none;font-weight:700}
-.brand{font-size:19px;font-weight:850}
-main{max-width:760px;margin:auto;padding:24px 14px 60px}
-.card{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:22px 18px;text-align:center;box-shadow:0 8px 22px #243b2b09}
-.compass{position:relative;width:260px;height:260px;margin:18px auto;border-radius:50%;border:3px solid var(--line);background:radial-gradient(circle,#fffefa,#f0efe8);transition:transform .15s}
-.compass .dir{position:absolute;font-weight:850;font-size:14px;color:var(--green)}
-.compass .n{top:8px;left:50%;transform:translateX(-50%);color:#c0392b}
-.compass .s{bottom:8px;left:50%;transform:translateX(-50%)}
-.compass .e{right:10px;top:50%;transform:translateY(-50%)}
-.compass .w{left:10px;top:50%;transform:translateY(-50%)}
-.center{position:absolute;inset:0;display:grid;place-items:center;font-size:34px}
-.needle{position:absolute;inset:0;display:grid;place-items:center;transition:transform .2s}
-.needle:before{content:"";position:absolute;width:4px;height:110px;background:linear-gradient(180deg,var(--gold),transparent);top:20px;border-radius:4px}
-.deg{font-size:16px;color:var(--green);font-weight:750;margin-top:6px}
-.btn{border:0;border-radius:14px;background:linear-gradient(135deg,var(--green),var(--green2));color:#fff;padding:13px 18px;font-weight:700;font-size:15px;cursor:pointer;margin-top:12px;width:100%}
-.muted{color:var(--muted);font-size:12.5px;line-height:1.8}
+:root{--bg:#f4f2e9;--paper:#fffefa;--ink:#202b25;--muted:#778078;--green:#174d3b;--green2:#23664c;--mint:#e6efe8;--line:#e4e7dc;--gold:#c5a15b;font-size:16px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:var(--font-size,16px);line-height:1.55}
+header{padding:19px 19px 17px;background:linear-gradient(125deg,#103c30,#1d5a43 72%,#28664c);color:#fff;position:sticky;top:0;z-index:5;box-shadow:0 5px 20px #102f241c}
+.brand{font-size:24px;font-weight:850;letter-spacing:.1px;color:#fff;display:flex;align-items:center;gap:9px}.brand:before{content:"✦";display:grid;place-items:center;width:34px;height:34px;border:1px solid #d7c18a88;border-radius:12px;color:#e4ce98;font-size:18px}
+.sub{color:#d7e4d9;font-size:12px;margin:4px 0 0 43px}main{max-width:760px;margin:auto;padding:17px 14px 40px}
+.screen{display:none}.screen.active{display:block;animation:appear .22s ease}@keyframes appear{from{opacity:.5;transform:translateY(4px)}to{opacity:1;transform:none}}
+h2{font-size:19px;margin:7px 0 13px;font-weight:800;letter-spacing:-.2px}h3{font-size:15px;margin:0 0 8px;font-weight:800;color:var(--green)}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:17px;margin:13px 0;box-shadow:0 7px 22px #243b2b09}.muted{color:var(--muted);font-size:12.5px;line-height:1.8}.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#home>.card:first-child{background:linear-gradient(135deg,#174b39,#28664c);border:0;color:white;padding:22px 19px;min-height:132px;position:relative;overflow:hidden;box-shadow:0 12px 28px #174b3926}#home>.card:first-child:after{content:"";position:absolute;width:145px;height:145px;border:1px solid #ffffff20;border-radius:50%;left:-42px;top:-58px;box-shadow:0 0 0 18px #ffffff08,0 0 0 37px #ffffff06}#home>.card:first-child h2{font-size:23px;margin:0 0 5px;color:#fff}#home>.card:first-child .muted{color:#d9e8dc}#home>.card:first-child .ico{font-size:34px;z-index:1;color:#e7d5a7}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.tile{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:15px 13px;text-align:right;color:var(--ink);font:inherit;min-height:119px;box-shadow:0 5px 16px #253b2b08;transition:transform .16s,border-color .16s,box-shadow .16s}.tile:active{transform:scale(.98)}.tile .ico{display:grid;place-items:center;width:41px;height:41px;border-radius:14px;background:var(--mint);font-size:22px;margin-bottom:9px}.tile b{display:block;margin-top:2px;font-size:14px;color:var(--green)}.tile .muted{display:block;font-size:11.5px;margin-top:2px}
+label{display:flex;align-items:center;gap:9px;margin:12px 0}.muted input{accent-color:var(--green);width:18px;height:18px;flex:0 0 auto}
 </style>
 </head>
 <body>
-<header>
- <a class="back" href="index.html">‹ رجوع</a>
- <div class="brand">القبلة</div>
-</header>
+<header><div class="brand">مُسلم | MUSLIM</div><div class="sub" id="greeting">رفيقك للمحافظة على وردك وعبادتك</div></header>
 <main>
- <div class="card">
-  <div class="muted" id="status">اضغط على الزر باش نحدّدو القبلة.</div>
-  <div class="compass" id="compass">
-   <div class="dir n">ش</div>
-   <div class="dir s">ج</div>
-   <div class="dir e">ق</div>
-   <div class="dir w">غ</div>
-   <div class="center">🕋</div>
-   <div class="needle" id="needle"></div>
-  </div>
-  <div class="deg" id="deg"></div>
-  <button class="btn" id="start">تحديد القبلة</button>
+<section id="home" class="screen active">
+ <div class="card"><div class="row"><div><h2 id="welcome">السلام عليكم</h2><div class="muted" id="today">ابدأ يومك بذكر الله</div></div><span class="ico">🌙</span></div></div>
+ <h2>أقسام التطبيق</h2>
+ <div class="grid">
+  <a class="tile" href="quran.html"><span class="ico">📖</span><b>القرآن الكريم</b><span class="muted">وردك وآخر موضع</span></a>
+  <a class="tile" href="prayer.html"><span class="ico">🕌</span><b>الصلاة</b><span class="muted">المواقيت والمتابعة</span></a>
+  <a class="tile" href="qibla.html"><span class="ico">🧭</span><b>القبلة</b><span class="muted">اتجاه الكعبة</span></a>
+  <a class="tile" href="azkar.html"><span class="ico">📿</span><b>الأذكار</b><span class="muted">الصباح والمساء</span></a>
+  <a class="tile" href="progress.html"><span class="ico">⭐</span><b>تقدّمي</b><span class="muted">متابعة إنجازاتك</span></a>
+  <a class="tile" href="tasbih.html"><span class="ico">🤲</span><b>المسبحة</b><span class="muted">عداد التسبيح</span></a>
+  <a class="tile" href="more.html"><span class="ico">☰</span><b>المزيد</b><span class="muted">بقية الأقسام والإعدادات</span></a>
  </div>
+ <div class="card"><h3>ورد اليوم</h3><div class="muted">ضع علامة عند إتمام ما أنجزته اليوم.</div><div id="dailyChecks"></div></div>
+</section>
 </main>
 <script>
 const $=id=>document.getElementById(id);
-let qiblaAngle=null;
-function calcQibla(lat,lng){
- const kaabaLat=21.4225, kaabaLng=39.8262;
- const φ1=lat*Math.PI/180, φ2=kaabaLat*Math.PI/180;
- const Δλ=(kaabaLng-lng)*Math.PI/180;
- const y=Math.sin(Δλ);
- const x=Math.cos(φ1)*Math.tan(φ2)-Math.sin(φ1)*Math.cos(Δλ);
- let brng=Math.atan2(y,x)*180/Math.PI;
- return (brng+360)%360;
-}
-$('start').onclick=()=>{
- if(!navigator.geolocation){$('status').textContent='المتصفح لا يدعم تحديد الموقع.';return;}
- $('status').textContent='جاري تحديد موقعك...';
- navigator.geolocation.getCurrentPosition(p=>{
-  qiblaAngle=calcQibla(p.coords.latitude,p.coords.longitude);
-  $('deg').textContent=`زاوية القبلة: ${Math.round(qiblaAngle)}° من الشمال`;
-  $('status').textContent='حرّك التيليفون باش المؤشر الذهبي يوجه للقبلة.';
-  startCompass();
- },()=>{$('status').textContent='ما قدرناش نحددو موقعك.';});
-};
-function startCompass(){
- if(typeof DeviceOrientationEvent!=='undefined' && DeviceOrientationEvent.requestPermission){
-  DeviceOrientationEvent.requestPermission().then(r=>{
-   if(r==='granted'){
-    window.addEventListener('deviceorientationabsolute',onOrient,true);
-    window.addEventListener('deviceorientation',onOrient,true);
-   }
-  });
- }else{
-  window.addEventListener('deviceorientationabsolute',onOrient,true);
-  window.addEventListener('deviceorientation',onOrient,true);
- }
-}
-function onOrient(e){
- if(qiblaAngle===null)return;
- const heading=e.webkitCompassHeading!==undefined?e.webkitCompassHeading:(360-(e.alpha||0));
- // دوران البوصلة (الجهات) حسب اتجاه التيليفون
- $('compass').style.transform=`rotate(${-heading}deg)`;
- // المؤشر الذهبي يشير للقبلة
- $('needle').style.transform=`rotate(${qiblaAngle}deg)`;
-}
+const read=()=>{try{return JSON.parse(localStorage.getItem('muslimData')||'{}')}catch(e){return {}}};
+let data=read(); data.checks=data.checks||{};
+const daily=['قراءة القرآن','أذكار الصباح','أذكار المساء','الصلاة على النبي ﷺ','الاستغفار'];
+const today=new Date().toISOString().slice(0,10);
+if(!data.checksDate||data.checksDate!==today){data.checks={};data.checksDate=today;}
+function save(){localStorage.setItem('muslimData',JSON.stringify(data));}
+$('dailyChecks').innerHTML=daily.map((t,i)=>`<label><input type="checkbox" data-i="${i}" ${data.checks[i]?'checked':''}>${t}</label>`).join('');
+document.querySelectorAll('#dailyChecks input').forEach(c=>c.onchange=()=>{data.checks[c.dataset.i]=c.checked;save();});
+$('today').textContent=new Intl.DateTimeFormat(data.lang||'ar',{dateStyle:'full'}).format(new Date());
+if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 </body></html>
