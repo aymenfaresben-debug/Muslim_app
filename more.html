@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5f1e8">
+<title>المزيد | مُسلم</title>
+<link rel="manifest" href="manifest.json">
+<style>
+:root{--bg:#f4f2e9;--paper:#fffefa;--ink:#202b25;--muted:#778078;--green:#174d3b;--green2:#23664c;--mint:#e6efe8;--line:#e4e7dc}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6}
+header{padding:19px;background:linear-gradient(125deg,#103c30,#1d5a43 72%,#28664c);color:#fff;position:sticky;top:0;z-index:5;box-shadow:0 5px 20px #102f241c;display:flex;align-items:center;gap:11px}
+.back{background:#ffffff1f;border:1px solid #ffffff33;color:#fff;border-radius:11px;padding:7px 13px;font-size:13px;text-decoration:none;font-weight:700}
+.brand{font-size:19px;font-weight:850}
+main{max-width:760px;margin:auto;padding:17px 14px 60px}
+h2{font-size:19px;margin:0 0 12px;font-weight:800;color:var(--green)}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:17px;margin:13px 0;box-shadow:0 7px 22px #243b2b09}
+.muted{color:var(--muted);font-size:12.5px;line-height:1.9}
+label{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:14px 0;font-size:15px}
+select{padding:9px 12px;border:1px solid var(--line);border-radius:11px;background:#fff;color:var(--ink);font:inherit;outline:none}
+</style>
+</head>
+<body>
+<header>
+ <a class="back" href="index.html">‹ رجوع</a>
+ <div class="brand">المزيد</div>
+</header>
+<main>
+ <div class="card">
+  <h2>الإعدادات</h2>
+  <label>اللغة
+   <select id="lang">
+    <option value="ar">العربية</option>
+    <option value="fr">Français</option>
+    <option value="en">English</option>
+   </select>
+  </label>
+  <label>حجم الخط
+   <select id="font">
+    <option value="14">صغير</option>
+    <option value="16">متوسط</option>
+    <option value="18">كبير</option>
+    <option value="21">كبير جداً</option>
+   </select>
+  </label>
+  <p class="muted">الدخول دون حساب. حفظ التقدم محلياً على هذا الجهاز.</p>
+ </div>
+ <div class="card">
+  <h2>أقسام قيد الإعداد</h2>
+  <p class="muted">التفسير • الحديث الصحيح • الأدعية • أسماء الله الحسنى • السيرة النبوية • الصحابة • قصص الأنبياء • فقه المسلم • المكتبة • الصوتيات • المناسبات • العمل الخيري • المسابقات • قسم الأطفال.</p>
+ </div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const read=()=>{try{return JSON.parse(localStorage.getItem('muslimData')||'{}')}catch(e){return {}}};
+let data=read();
+$('lang').value=data.lang||'ar';
+$('font').value=data.font||'16';
+function apply(){
+ document.documentElement.style.fontSize=(data.font||16)+'px';
+ document.documentElement.lang=data.lang||'ar';
+ document.documentElement.dir=(data.lang||'ar')==='ar'?'rtl':'ltr';
+}
+function save(){localStorage.setItem('muslimData',JSON.stringify(data));apply();}
+$('lang').onchange=()=>{data.lang=$('lang').value;save();};
+$('font').onchange=()=>{data.font=$('font').value;save();};
+apply();
+</script>
+</body>
+</html>
