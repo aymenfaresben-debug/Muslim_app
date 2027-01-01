@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5f1e8">
+<title>القبلة | مُسلم</title>
+<link rel="manifest" href="manifest.json">
+<style>
+:root{--bg:#f4f2e9;--paper:#fffefa;--ink:#202b25;--muted:#778078;--green:#174d3b;--green2:#23664c;--mint:#e6efe8;--line:#e4e7dc;--gold:#c5a15b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6}
+header{padding:19px;background:linear-gradient(125deg,#103c30,#1d5a43 72%,#28664c);color:#fff;position:sticky;top:0;z-index:5;box-shadow:0 5px 20px #102f241c;display:flex;align-items:center;gap:11px}
+.back{background:#ffffff1f;border:1px solid #ffffff33;color:#fff;border-radius:11px;padding:7px 13px;font-size:13px;text-decoration:none;font-weight:700}
+.brand{font-size:19px;font-weight:850}
+main{max-width:760px;margin:auto;padding:24px 14px 60px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:22px 18px;text-align:center;box-shadow:0 8px 22px #243b2b09}
+.compass{position:relative;width:260px;height:260px;margin:18px auto;border-radius:50%;border:3px solid var(--line);background:radial-gradient(circle,#fffefa,#f0efe8);transition:transform .15s}
+.compass .dir{position:absolute;font-weight:850;font-size:14px;color:var(--green)}
+.compass .n{top:8px;left:50%;transform:translateX(-50%);color:#c0392b}
+.compass .s{bottom:8px;left:50%;transform:translateX(-50%)}
+.compass .e{right:10px;top:50%;transform:translateY(-50%)}
+.compass .w{left:10px;top:50%;transform:translateY(-50%)}
+.center{position:absolute;inset:0;display:grid;place-items:center;font-size:34px}
+.needle{position:absolute;inset:0;display:grid;place-items:center;transition:transform .2s}
+.needle:before{content:"";position:absolute;width:4px;height:110px;background:linear-gradient(180deg,var(--gold),transparent);top:20px;border-radius:4px}
+.deg{font-size:16px;color:var(--green);font-weight:750;margin-top:6px}
+.btn{border:0;border-radius:14px;background:linear-gradient(135deg,var(--green),var(--green2));color:#fff;padding:13px 18px;font-weight:700;font-size:15px;cursor:pointer;margin-top:12px;width:100%}
+.muted{color:var(--muted);font-size:12.5px;line-height:1.8}
+</style>
+</head>
+<body>
+<header>
+ <a class="back" href="index.html">‹ رجوع</a>
+ <div class="brand">القبلة</div>
+</header>
+<main>
+ <div class="card">
+  <div class="muted" id="status">اضغط على الزر باش نحدّدو القبلة.</div>
+  <div class="compass" id="compass">
+   <div class="dir n">ش</div>
+   <div class="dir s">ج</div>
+   <div class="dir e">ق</div>
+   <div class="dir w">غ</div>
+   <div class="center">🕋</div>
+   <div class="needle" id="needle"></div>
+  </div>
+  <div class="deg" id="deg"></div>
+  <button class="btn" id="start">تحديد القبلة</button>
+ </div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let qiblaAngle=null;
+function calcQibla(lat,lng){
+ const kaabaLat=21.4225, kaabaLng=39.8262;
+ const φ1=lat*Math.PI/180, φ2=kaabaLat*Math.PI/180;
+ const Δλ=(kaabaLng-lng)*Math.PI/180;
+ const y=Math.sin(Δλ);
+ const x=Math.cos(φ1)*Math.tan(φ2)-Math.sin(φ1)*Math.cos(Δλ);
+ let brng=Math.atan2(y,x)*180/Math.PI;
+ return (brng+360)%360;
+}
+$('start').onclick=()=>{
+ if(!navigator.geolocation){$('status').textContent='المتصفح لا يدعم تحديد الموقع.';return;}
+ $('status').textContent='جاري تحديد موقعك...';
+ navigator.geolocation.getCurrentPosition(p=>{
+  qiblaAngle=calcQibla(p.coords.latitude,p.coords.longitude);
+  $('deg').textContent=`زاوية القبلة: ${Math.round(qiblaAngle)}° من الشمال`;
+  $('status').textContent='حرّك التيليفون باش المؤشر الذهبي يوجه للقبلة.';
+  startCompass();
+ },()=>{$('status').textContent='ما قدرناش نحددو موقعك.';});
+};
+function startCompass(){
+ if(typeof DeviceOrientationEvent!=='undefined' && DeviceOrientationEvent.requestPermission){
+  DeviceOrientationEvent.requestPermission().then(r=>{
+   if(r==='granted'){
+    window.addEventListener('deviceorientationabsolute',onOrient,true);
+    window.addEventListener('deviceorientation',onOrient,true);
+   }
+  });
+ }else{
+  window.addEventListener('deviceorientationabsolute',onOrient,true);
+  window.addEventListener('deviceorientation',onOrient,true);
+ }
+}
+function onOrient(e){
+ if(qiblaAngle===null)return;
+ const heading=e.webkitCompassHeading!==undefined?e.webkitCompassHeading:(360-(e.alpha||0));
+ // دوران البوصلة (الجهات) حسب اتجاه التيليفون
+ $('compass').style.transform=`rotate(${-heading}deg)`;
+ // المؤشر الذهبي يشير للقبلة
+ $('needle').style.transform=`rotate(${qiblaAngle}deg)`;
+}
+</script>
+</body></html>
