@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5f1e8">
+<title>القرآن الكريم | مُسلم</title>
+<link rel="manifest" href="manifest.json">
+<style>
+:root{--bg:#f4f2e9;--paper:#fffefa;--ink:#202b25;--muted:#778078;--green:#174d3b;--green2:#23664c;--mint:#e6efe8;--line:#e4e7dc;--gold:#c5a15b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.8}
+header{padding:19px;background:linear-gradient(125deg,#103c30,#1d5a43 72%,#28664c);color:#fff;position:sticky;top:0;z-index:5;box-shadow:0 5px 20px #102f241c;display:flex;align-items:center;gap:11px}
+.back{background:#ffffff1f;border:1px solid #ffffff33;color:#fff;border-radius:11px;padding:7px 13px;font-size:13px;text-decoration:none;font-weight:700}
+.brand{font-size:19px;font-weight:850}
+main{max-width:760px;margin:auto;padding:17px 14px 60px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:17px;margin:13px 0;box-shadow:0 7px 22px #243b2b09}
+h2{font-size:19px;margin:0 0 12px;font-weight:800;color:var(--green)}
+.muted{color:var(--muted);font-size:12.5px;line-height:1.8}
+input{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);font:inherit;outline:none;margin-bottom:10px}
+.surah-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.surah-btn{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:11px 13px;text-align:right;font:inherit;color:var(--ink);cursor:pointer;box-shadow:0 4px 12px #253b2b08}
+.surah-btn b{display:block;color:var(--green);font-size:14.5px}
+.surah-btn small{color:var(--muted);font-size:11px}
+.ayah{font-size:21px;line-height:2.2;padding:10px 4px;border-bottom:1px dashed var(--line);cursor:pointer}
+.ayah:last-child{border-bottom:0}
+.ayah-num{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--mint);color:var(--green);font-size:12px;font-weight:800;margin:0 5px;vertical-align:middle}
+.ayah.saved{background:#fff8e6;border-radius:12px}
+.loading{text-align:center;color:var(--muted);padding:30px}
+</style>
+</head>
+<body>
+<header>
+ <a class="back" href="index.html">‹ رجوع</a>
+ <div class="brand">القرآن الكريم</div>
+</header>
+<main>
+ <div id="listView">
+  <div class="card">
+   <h2>السور</h2>
+   <input id="search" placeholder="ابحث عن سورة...">
+   <div class="surah-list" id="surahList"><div class="loading">جاري التحميل...</div></div>
+  </div>
+ </div>
+ <div id="surahView" style="display:none">
+  <div class="card">
+   <button class="back" style="background:var(--mint);color:var(--green);border:1px solid var(--line)" id="backToList">‹ السور</button>
+   <h2 id="surahTitle" style="margin-top:12px"></h2>
+   <div id="ayahs"><div class="loading">جاري التحميل...</div></div>
+  </div>
+ </div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const read=()=>{try{return JSON.parse(localStorage.getItem('muslimData')||'{}')}catch(e){return {}}};
+let data=read();
+let surahs=[];
+let currentSurah=null;
+fetch('https://api.alquran.cloud/v1/surah').then(r=>r.json()).then(j=>{
+ surahs=j.data; renderList('');
+}).catch(()=>{$('surahList').innerHTML='<div class="loading">تعذّر التحميل. تحقق من الإنترنت.</div>';});
+function renderList(q){
+ const list=surahs.filter(s=>!q||s.name.includes(q)||s.englishName.toLowerCase().includes(q.toLowerCase()));
+ $('surahList').innerHTML=list.map(s=>`<button class="surah-btn" data-n="${s.number}"><b>${s.name}</b><small>${s.number} • ${s.numberOfAyahs} آية</small></button>`).join('');
+ document.querySelectorAll('.surah-btn').forEach(b=>b.onclick=()=>openSurah(Number(b.dataset.n)));
+}
+$('search').oninput=e=>renderList(e.target.value.trim());
+$('backToList').onclick=()=>{$('surahView').style.display='none';$('listView').style.display='block';};
+function openSurah(n){
+ $('listView').style.display='none';$('surahView').style.display='block';
+ $('ayahs').innerHTML='<div class="loading">جاري التحميل...</div>';
+ $('surahTitle').textContent='';
+ fetch(`https://api.alquran.cloud/v1/surah/${n}/quran-uthmani`).then(r=>r.json()).then(j=>{
+  const s=j.data; currentSurah=n;
+  $('surahTitle').textContent=`${s.name} (${s.number})`;
+  data.lastSurah=n; localStorage.setItem('muslimData',JSON.stringify(data));
+  $('ayahs').innerHTML=s.ayahs.map(a=>`<div class="ayah" data-a="${a.numberInSurah}" ${data.lastAyah&&data.lastSurah===n&&data.lastAyah===a.numberInSurah?'class="ayah saved"':''}>${a.text} <span class="ayah-num">${a.numberInSurah}</span></div>`).join('');
+  document.querySelectorAll('.ayah').forEach(el=>el.onclick=()=>{
+   document.querySelectorAll('.ayah').forEach(x=>x.classList.remove('saved'));
+   el.classList.add('saved');
+   data.lastSurah=n;data.lastAyah=Number(el.dataset.a);localStorage.setItem('muslimData',JSON.stringify(data));
+  });
+ }).catch(()=>{$('ayahs').innerHTML='<div class="loading">تعذّر التحميل.</div>';});
+}
+if(data.lastSurah){/* اختياري: فتح آخر سورة */}
+</script>
+</body></html>
