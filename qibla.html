@@ -98,7 +98,7 @@ function onOrient(e){
   let delta=heading-lastAngle;
   if(delta>180)delta-=360;
   if(delta<-180)delta+=360;
-  lastAngle=lastAngle+delta*0.15;
+  lastAngle=lastAngle+delta*0.08;
  }
  const smooth=lastAngle;
  $('compass').style.transform=`rotate(${-smooth}deg)`;
