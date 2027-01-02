@@ -33,6 +33,7 @@ label{display:flex;align-items:center;gap:9px;margin:12px 0}.muted input{accent-
   <a class="tile" href="azkar.html"><span class="ico">📿</span><b>الأذكار</b><span class="muted">الصباح والمساء</span></a>
   <a class="tile" href="progress.html"><span class="ico">⭐</span><b>تقدّمي</b><span class="muted">متابعة إنجازاتك</span></a>
   <a class="tile" href="tasbih.html"><span class="ico">🤲</span><b>المسبحة</b><span class="muted">عداد التسبيح</span></a>
+  <a class="tile" href="duas.html"><span class="ico">📖</span><b>الأدعية</b><span class="muted">مكتبة الأدعية</span></a>
   <a class="tile" href="more.html"><span class="ico">☰</span><b>المزيد</b><span class="muted">بقية الأقسام والإعدادات</span></a>
  </div>
  <div class="card"><h3>ورد اليوم</h3><div class="muted">ضع علامة عند إتمام ما أنجزته اليوم.</div><div id="dailyChecks"></div></div>
@@ -48,7 +49,18 @@ if(!data.checksDate||data.checksDate!==today){data.checks={};data.checksDate=tod
 function save(){localStorage.setItem('muslimData',JSON.stringify(data));}
 $('dailyChecks').innerHTML=daily.map((t,i)=>`<label><input type="checkbox" data-i="${i}" ${data.checks[i]?'checked':''}>${t}</label>`).join('');
 document.querySelectorAll('#dailyChecks input').forEach(c=>c.onchange=()=>{data.checks[c.dataset.i]=c.checked;save();});
-$('today').textContent=new Intl.DateTimeFormat(data.lang||'ar',{dateStyle:'full'}).format(new Date());
+const now=new Date();
+const greg=new Intl.DateTimeFormat(data.lang||'ar',{dateStyle:'full',numberingSystem:'latn'}).format(now);
+const hijri=new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura',{dateStyle:'full',numberingSystem:'latn'}).format(now);
+$('today').innerHTML=`${greg}<br><span style="color:#e4ce98">${hijri}</span>`;
 if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(()=>{});
+setTimeout(()=>{
+ const toast=document.createElement('div');
+ toast.textContent='اللهم صلِّ وسلم على نبينا محمد ﷺ';
+ toast.style.cssText='position:fixed;bottom:85px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,#174d3b,#23664c);color:#fff;padding:13px 20px;border-radius:14px;font-weight:700;font-size:14.5px;box-shadow:0 8px 24px #174b3955;z-index:99;opacity:0;transition:opacity .4s;text-align:center;max-width:90%';
+ document.body.appendChild(toast);
+ requestAnimationFrame(()=>toast.style.opacity='1');
+ setTimeout(()=>{toast.style.opacity='0';setTimeout(()=>toast.remove(),400);},4000);
+},800);
 </script>
 </body></html>
