@@ -20,8 +20,6 @@ h2{font-size:19px;margin:0 0 12px;font-weight:800;color:var(--green)}
 .primary{border:0;border-radius:13px;background:linear-gradient(135deg,var(--green),var(--green2));color:#fff;padding:11px 17px;font-weight:700;font-size:14px;cursor:pointer}
 .secondary{border:1px solid var(--line);border-radius:12px;background:#f8f8f2;padding:9px 13px;color:var(--green);font-weight:650;font-size:14px;cursor:pointer}
 input,select{padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);width:100%;outline:none;font:inherit}
-label{display:flex;align-items:center;gap:9px;margin:12px 0}
-input[type=checkbox]{width:20px;height:20px;accent-color:var(--green)}
 .prayer-row{display:flex;align-items:center;justify-content:space-between;padding:11px 13px;border-radius:13px;background:#f7f9f5;margin:7px 0;font-size:15px}
 .prayer-row.next{background:linear-gradient(135deg,#e6efe8,#dcebe0);border:1px solid #b9d4c1;font-weight:800;color:var(--green)}
 .prayer-row .time{font-variant-numeric:tabular-nums;font-weight:750}
@@ -44,7 +42,7 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--green)}
    <button class="secondary" id="pickCity">اختيار مدينة</button>
   </div>
   <div id="cityBox" style="display:none;margin-top:11px">
-   <input id="citySearch" placeholder="ابحث عن ولايتك...">
+   <input id="citySearch" placeholder="ابحث عن مدينتك (عربي، English، 中文، Français)...">
    <select id="citySel" size="6" style="margin-top:8px"></select>
    <button class="primary" id="saveCity" style="margin-top:8px">حفظ المدينة</button>
   </div>
@@ -59,37 +57,11 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--green)}
   </div>
   <div class="muted" id="dateInfo" style="text-align:center;margin-top:8px"></div>
  </div>
-
- <div class="card">
-  <h2>🔔 الإشعارات</h2>
-  <label><input type="checkbox" id="notifOn"> تفعيل إشعارات الصلاة</label>
-  <div class="muted">الإشعارات تخدم كي التطبيق مفتوح (PWA).</div>
-  <div class="row">
-   <button class="secondary" id="testNotif">🔔 جرّب الإشعار</button>
-  </div>
- </div>
 </main>
 <script>
 const $=id=>document.getElementById(id);
 const read=()=>{try{return JSON.parse(localStorage.getItem('muslimData')||'{}')}catch(e){return {}}};
 let data=read();
-$('notifOn').checked=!!data.notifOn;
-$('notifOn').onchange=async()=>{
- data.notifOn=$('notifOn').checked;localStorage.setItem('muslimData',JSON.stringify(data));
- if(data.notifOn && 'Notification' in window && Notification.permission!=='granted'){
-  const p=await Notification.requestPermission();
-  if(p!=='granted'){data.notifOn=false;$('notifOn').checked=false;localStorage.setItem('muslimData',JSON.stringify(data));}
- }
-};
-$('testNotif').onclick=async()=>{
- if(!('Notification' in window)){alert('المتصفح لا يدعم الإشعارات.');return;}
- let p=Notification.permission;
- if(p!=='granted') p=await Notification.requestPermission();
- if(p==='granted') new Notification('مُسلم | MUSLIM',{body:'هذا إشعار تجريبي. الإشعارات خدامة ✅'});
- else alert('ما عطيتش الإذن للإشعارات.');
-};
-
-const cities=[{n:'أدرار',lat:27.8743,lng:-0.2939},{n:'الشلف',lat:36.1647,lng:1.3317},{n:'الأغواط',lat:33.8000,lng:2.8650},{n:'أم البواقي',lat:35.8754,lng:7.1135},{n:'باتنة',lat:35.5550,lng:6.1741},{n:'بجاية',lat:36.7509,lng:5.0567},{n:'بسكرة',lat:34.8500,lng:5.7333},{n:'بشار',lat:31.6167,lng:-2.2167},{n:'البليدة',lat:36.4700,lng:2.8300},{n:'البويرة',lat:36.3740,lng:3.9020},{n:'تمنراست',lat:22.7850,lng:5.5228},{n:'تبسة',lat:35.4042,lng:8.1244},{n:'تلمسان',lat:34.8783,lng:-1.3150},{n:'تيارت',lat:35.3711,lng:1.3170},{n:'تيزي وزو',lat:36.7169,lng:4.0497},{n:'الجزائر العاصمة',lat:36.7538,lng:3.0588},{n:'الجلفة',lat:34.6700,lng:3.2630},{n:'جيجل',lat:36.8200,lng:5.7667},{n:'سطيف',lat:36.1900,lng:5.4130},{n:'سعيدة',lat:34.8300,lng:0.1500},{n:'سكيكدة',lat:36.8800,lng:6.9000},{n:'سيدي بلعباس',lat:35.1900,lng:-0.6400},{n:'عنابة',lat:36.9000,lng:7.7667},{n:'قالمة',lat:36.4600,lng:7.4300},{n:'قسنطينة',lat:36.3650,lng:6.6147},{n:'المدية',lat:36.2640,lng:2.7530},{n:'مستغانم',lat:35.9300,lng:0.0900},{n:'المسيلة',lat:35.7000,lng:4.5400},{n:'معسكر',lat:35.4000,lng:0.1400},{n:'ورقلة',lat:31.9500,lng:5.3333},{n:'وهران',lat:35.6971,lng:-0.6308},{n:'البيض',lat:33.6800,lng:1.0200},{n:'إليزي',lat:26.5000,lng:8.4700},{n:'برج بوعريريج',lat:36.0700,lng:4.7600},{n:'بومرداس',lat:36.7500,lng:3.4700},{n:'الطارف',lat:36.7700,lng:8.3100},{n:'تندوف',lat:27.6700,lng:-8.1400},{n:'تيسمسيلت',lat:35.6070,lng:1.8100},{n:'الوادي',lat:33.3700,lng:6.8600},{n:'خنشلة',lat:35.4300,lng:7.1400},{n:'سوق أهراس',lat:36.2800,lng:7.9500},{n:'تيبازة',lat:36.5900,lng:2.4400},{n:'ميلة',lat:36.4500,lng:6.2600},{n:'عين الدفلى',lat:36.2600,lng:1.9700},{n:'النعامة',lat:33.2700,lng:-0.3100},{n:'عين تموشنت',lat:35.2900,lng:-1.1400},{n:'غرداية',lat:32.4900,lng:3.6700},{n:'غليزان',lat:35.7400,lng:0.5600},{n:'تيميمون',lat:29.2600,lng:0.2400},{n:'برج باجي مختار',lat:21.3300,lng:0.9500},{n:'أولاد جلال',lat:34.4200,lng:5.0600},{n:'بني عباس',lat:30.1300,lng:-2.1700},{n:'عين صالح',lat:27.1900,lng:2.4800},{n:'عين قزام',lat:19.5600,lng:5.7700},{n:'تقرت',lat:33.1000,lng:6.0600},{n:'جانت',lat:24.5500,lng:9.4800},{n:'المغير',lat:33.9500,lng:5.9200},{n:'المنيعة',lat:30.5800,lng:2.8800}];
 const PRAYER_NAMES={Fajr:'الفجر',Dhuhr:'الظهر',Asr:'العصر',Maghrib:'المغرب',Isha:'العشاء'};
 function fmtTime(t){if(!t)return '--:--';return t.split(' ')[0];}
 function calcTimings(lat,lng){return fetch(`https://api.aladhan.com/v1/timings/${Math.floor(Date.now()/1000)}?latitude=${lat}&longitude=${lng}&method=19`).then(r=>r.json()).then(j=>{if(j.code!==200)throw new Error('bad');return j.data.timings;});}
@@ -108,27 +80,34 @@ function startRemain(){if(remainTimer)clearInterval(remainTimer);remainTimer=set
 function updateCityStatus(name){$('locStatus').textContent=name?`الموقع: ${name}`:'اضغط على الزر باش نحدّدو موقعك.';}
 function loadFor(lat,lng,name){$('locStatus').textContent='جاري حساب المواقيت...';calcTimings(lat,lng).then(t=>{data.loc={lat,lng,name};localStorage.setItem('muslimData',JSON.stringify(data));updateCityStatus(name);$('dateInfo').textContent=new Intl.DateTimeFormat('ar',{dateStyle:'full'}).format(new Date());renderTimings(t);startRemain();}).catch(()=>{$('locStatus').textContent='تعذّر جلب المواقيت. تحقق من الإنترنت.';});}
 $('getLoc').onclick=()=>{if(!navigator.geolocation){$('locStatus').textContent='المتصفح لا يدعم تحديد الموقع.';return;}$('locStatus').textContent='جاري تحديد موقعك...';navigator.geolocation.getCurrentPosition(p=>{loadFor(p.coords.latitude,p.coords.longitude,'موقعي الحالي');},()=>{$('locStatus').textContent='ما قدرناش نحددو موقعك. اختر مدينة يدوياً.';});};
-function fillCities(filter){const list=cities.filter(c=>!filter||c.n.includes(filter));$('citySel').innerHTML=list.map(c=>`<option value="${c.lat},${c.lng},${c.n}">${c.n}</option>`).join('')||'<option disabled>لا توجد نتائج</option>';}
-fillCities('');
-$('citySearch').oninput=e=>fillCities(e.target.value.trim());
+
+let searchTimer=null;
+$('citySearch').oninput=e=>{
+ const q=e.target.value.trim();
+ if(searchTimer)clearTimeout(searchTimer);
+ if(q.length<2){$('citySel').innerHTML='';return;}
+ searchTimer=setTimeout(()=>{
+  $('citySel').innerHTML='<option disabled>جاري البحث...</option>';
+  fetch(`https://api.aladhan.com/v1/timingsByCity?city=${encodeURIComponent(q)}&country=&method=19`)
+   .then(r=>r.json())
+   .then(j=>{
+    if(j.code===200&&j.data){
+     const t=j.data.timings;
+     $('citySel').innerHTML=`<option value="ok">${q}</option>`;
+     $('saveCity').onclick=()=>{
+      data.loc={name:q};localStorage.setItem('muslimData',JSON.stringify(data));
+      $('cityBox').style.display='none';
+      updateCityStatus(q);
+      $('dateInfo').textContent=new Intl.DateTimeFormat('ar',{dateStyle:'full'}).format(new Date());
+      renderTimings(t);startRemain();
+     };
+    }else{
+     $('citySel').innerHTML='<option disabled>لا توجد نتائج</option>';
+    }
+   }).catch(()=>{$('citySel').innerHTML='<option disabled>تعذّر البحث</option>';});
+ },500);
+};
 $('pickCity').onclick=()=>{$('cityBox').style.display=$('cityBox').style.display==='none'?'block':'none';};
-$('saveCity').onclick=()=>{const v=$('citySel').value.split(',');const lat=Number(v[0]),lng=Number(v[1]),name=v[2];$('cityBox').style.display='none';loadFor(lat,lng,name);};
-
-// إشعارات الصلاة (كي التطبيق مفتوح)
-setInterval(()=>{
- if(!data.notifOn||!data.lastTimings)return;
- if(!('Notification' in window)||Notification.permission!=='granted')return;
- const now=new Date();const hhmm=String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
- const order=['Fajr','Dhuhr','Asr','Maghrib','Isha'];
- for(const k of order){
-  if(fmtTime(data.lastTimings[k])===hhmm && data.lastNotif!==hhmm+data.lastTimingsDate){
-   data.lastNotif=hhmm+data.lastTimingsDate;localStorage.setItem('muslimData',JSON.stringify(data));
-   new Notification('مُسلم | MUSLIM',{body:`حان وقت صلاة ${PRAYER_NAMES[k]} 🕌`});
-   break;
-  }
- }
-},30000);
-
 if(data.loc&&data.loc.lat){updateCityStatus(data.loc.name);if(data.lastTimings&&data.lastTimingsDate===new Date().toDateString()){renderTimings(data.lastTimings);startRemain();}else{loadFor(data.loc.lat,data.loc.lng,data.loc.name);}}
 </script>
 </body></html>
