@@ -16,14 +16,14 @@ main{max-width:760px;margin:auto;padding:17px 14px 60px}
 .card{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:22px 18px;text-align:center;box-shadow:0 8px 22px #243b2b09}
 .banner{background:#fff8e6;border:1px solid #ecdca8;border-radius:16px;padding:14px;margin-bottom:14px;font-size:13.5px;color:#6b5a1f;line-height:1.8}
 .banner button{border:0;border-radius:12px;background:linear-gradient(135deg,var(--green),var(--green2));color:#fff;padding:10px 15px;font-weight:700;cursor:pointer;margin-top:8px}
-.compass{position:relative;width:260px;height:260px;margin:18px auto;border-radius:50%;border:3px solid var(--line);background:radial-gradient(circle,#fffefa,#f0efe8);transition:transform .3s}
+.compass{position:relative;width:260px;height:260px;margin:18px auto;border-radius:50%;border:3px solid var(--line);background:radial-gradient(circle,#fffefa,#f0efe8)}
 .compass .dir{position:absolute;font-weight:850;font-size:14px;color:var(--green)}
 .compass .n{top:8px;left:50%;transform:translateX(-50%);color:#c0392b}
 .compass .s{bottom:8px;left:50%;transform:translateX(-50%)}
 .compass .e{right:10px;top:50%;transform:translateY(-50%)}
 .compass .w{left:10px;top:50%;transform:translateY(-50%)}
 .center{position:absolute;inset:0;display:grid;place-items:center;font-size:34px}
-.needle{position:absolute;inset:0;display:grid;place-items:center;transition:transform .3s}
+.needle{position:absolute;inset:0;display:grid;place-items:center}
 .needle:before{content:"";position:absolute;width:4px;height:110px;background:linear-gradient(180deg,var(--gold),transparent);top:20px;border-radius:4px}
 .hint{font-size:17px;color:var(--green);font-weight:800;margin-top:8px;min-height:24px}
 .deg{font-size:14px;color:var(--muted);margin-top:6px}
@@ -98,7 +98,7 @@ function onOrient(e){
   let delta=heading-lastAngle;
   if(delta>180)delta-=360;
   if(delta<-180)delta+=360;
-  lastAngle=lastAngle+delta*0.08;
+  lastAngle=lastAngle+delta*0.03;
  }
  const smooth=lastAngle;
  $('compass').style.transform=`rotate(${-smooth}deg)`;
